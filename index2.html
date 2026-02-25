@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TIPOGRAFIJA projektni</title>
+  <style>
+    :root{ color-scheme:dark; }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:#070b14; color:#e6eefc;
+    }
+    .app{
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      height:100vh;
+    }
+    /* Sidebar */
+    .sidebar{
+      background: radial-gradient(1200px 900px at -300px -200px, rgba(56,189,248,.18), transparent 55%),
+                  linear-gradient(180deg, #0b1220, #08101d);
+      border-right:1px solid #16233b;
+      padding:16px 14px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 10px;
+      border:1px solid #16233b;
+      background:#070d18;
+      border-radius:14px;
+    }
+    .dot{
+      width:12px; height:12px; border-radius:999px;
+      background:#38bdf8;
+      box-shadow: 0 0 0 4px rgba(56,189,248,.12);
+    }
+    .brand .title{
+      font-weight:700; letter-spacing:.2px; font-size:14px;
+    }
+    .brand .sub{
+      font-size:11px; color:#9fb2d1; margin-top:2px;
+    }
+    .nav{
+      display:flex; flex-direction:column; gap:6px;
+      padding:8px 0;
+    }
+    .nav button{
+      width:100%;
+      display:flex; align-items:center; gap:10px;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+      background: transparent;
+      color:#cfe1ff;
+      cursor:pointer;
+      text-align:left;
+      font-size:13px;
+    }
+    .nav button:hover{
+      background: rgba(56,189,248,.06);
+      border-color: rgba(56,189,248,.12);
+    }
+    .nav button.active{
+      background: rgba(56,189,248,.12);
+      border-color: rgba(56,189,248,.26);
+      box-shadow: inset 0 0 0 1px rgba(56,189,248,.12);
+    }
+    .ico{
+      width:26px; height:26px; border-radius:10px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.06);
+      display:grid; place-items:center;
+      color:#9fdcff;
+      font-size:13px;
+      flex: 0 0 auto;
+    }
+    .nav .hint{
+      color:#92a7c9; font-size:11px; padding: 8px 10px 0 10px;
+      line-height:1.35;
+    }
+
+    /* Main */
+    .main{
+      display:grid;
+      grid-template-rows: auto 1fr;
+      min-width:0;
+    }
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 16px;
+      border-bottom:1px solid #16233b;
+      background: linear-gradient(180deg, #0a1120, #070b14);
+    }
+    .topbar .left{
+      display:flex; flex-direction:column;
+      gap:2px;
+    }
+    .topbar .modeTitle{
+      font-weight:750; letter-spacing:.2px;
+      font-size:14px;
+    }
+    .topbar .modeDesc{
+      font-size:11px; color:#9fb2d1;
+    }
+    .pill{
+      font-size:11px; color:#b9c9e6;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+      padding:6px 10px;
+      border-radius:999px;
+      display:flex; gap:10px; align-items:center;
+    }
+    .pill b{ color:#e6eefc; font-weight:700; }
+    .content{
+      display:grid;
+      grid-template-columns: 420px 1fr 360px;
+      gap:14px;
+      padding:14px;
+      min-height:0;
+      min-width:0;
+    }
+
+    .panel{
+      border:1px solid #16233b;
+      background:#080f1d;
+      border-radius:16px;
+      overflow:hidden;
+      min-height:0;
+    }
+    .panel .hd{
+      padding:12px 14px;
+      border-bottom:1px solid #16233b;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#9fb2d1;
+      font-size:11px;
+      letter-spacing:.3px;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.02);
+    }
+    .panel .bd{
+      padding:14px;
+      min-height:0;
+    }
+
+    .drop{
+      border:1px dashed rgba(56,189,248,.35);
+      background: rgba(56,189,248,.06);
+      border-radius:14px;
+      padding:14px;
+      text-align:center;
+      color:#b9c9e6;
+      font-size:12px;
+      cursor:pointer;
+    }
+    .drop strong{ color:#e6eefc; }
+    .row{
+      display:flex; gap:10px; align-items:center;
+      margin-top:10px;
+    }
+    .row label{
+      flex:1; font-size:12px; color:#cfe1ff;
+      opacity:.92;
+    }
+    .row input[type="range"]{ flex:1.2; }
+    .row input[type="number"], .row select, .row input[type="text"], .row textarea, .row input[type="color"]{
+      width: 170px;
+      background:#070b14;
+      border:1px solid rgba(255,255,255,.10);
+      color:#e6eefc;
+      border-radius:12px;
+      padding:8px 10px;
+      outline:none;
+      font-size:12px;
+    }
+    .row input.mini{ width:90px; }
+    .check{
+      display:flex; align-items:center; gap:10px;
+      margin-top:10px;
+      font-size:12px; color:#cfe1ff;
+      opacity:.92;
+    }
+    .check input{ transform: translateY(1px); }
+    .btns{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:12px;
+    }
+    button.btn{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      color:#e6eefc;
+      padding:9px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:12px;
+    }
+    button.btn.primary{
+      border-color: rgba(56,189,248,.35);
+      background: rgba(56,189,248,.10);
+    }
+    button.btn:hover{ filter: brightness(1.06); }
+
+    .canvasWrap{
+      padding:12px;
+      background:#070b14;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.08);
+      min-width:0;
+    }
+    canvas{ width:100%; height:auto; display:block; border-radius:12px; }
+
+    textarea#textOut{
+      width:100%;
+      height: 100%;
+      min-height: 340px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      line-height: 1.2;
+      background:#05070e;
+      border:1px solid rgba(255,255,255,.10);
+      color:#d8e6ff;
+      border-radius:14px;
+      padding:10px;
+      outline:none;
+    }
+    .muted{ color:#93a8c8; font-size:11px; line-height:1.35; margin-top:10px; }
+
+    .tag{
+      font-size:11px;
+      color:#9fdcff;
+      border:1px solid rgba(56,189,248,.26);
+      background: rgba(56,189,248,.08);
+      padding:5px 8px;
+      border-radius:999px;
+    }
+
+    @media (max-width: 1200px){
+      .app{ grid-template-columns: 1fr; }
+      .sidebar{ display:none; }
+      .content{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <div class="title">GRF Studio</div>
+        <div class="sub">image → typography raster</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button data-mode="ascii" class="active"><span class="ico">A</span>ASCII</button>
+      <button data-mode="glyph"><span class="ico">G</span>GLYPH</button>
+      <button data-mode="words"><span class="ico">W</span>WORDS</button>
+      <button data-mode="edges"><span class="ico">E</span>EDGES</button>
+      <button data-mode="ab"><span class="ico">↔</span>A / B</button>
+      <button data-mode="export"><span class="ico">⤓</span>EXPORT</button>
+
+      <div class="hint">
+        <div style="margin-bottom:8px;">
+          <span class="tag">SPACE</span> toggles A/B world (in A/B mode).
+        </div>
+        Same engine, different mapping.
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div class="left">
+        <div class="modeTitle" id="modeTitle">ASCII</div>
+        <div class="modeDesc" id="modeDesc">Classic charset mapping with optional dithering.</div>
+      </div>
+      <div class="pill" id="statusPill">
+        <span id="fileName">No image</span> · <b id="worldLabel">World A</b>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- Controls -->
+      <section class="panel">
+        <div class="hd"><span>Controls</span><span id="meta">—</span></div>
+        <div class="bd">
+          <div class="drop" id="drop">
+            Drop an image here or <strong>click to choose</strong>
+            <input id="file" type="file" accept="image/*" style="display:none" />
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <label>Preset</label>
+            <select id="preset">
+              <option value="clean">Clean editorial</option>
+              <option value="poster">Poster punch</option>
+              <option value="code">Code vibe</option>
+              <option value="brutal">Brutalist</option>
+              <option value="soft">Soft grain</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <label>Output width (chars)</label>
+            <input id="cols" class="mini" type="number" min="40" max="360" value="160" />
+            <input id="colsRange" type="range" min="40" max="360" value="160" />
+          </div>
+
+          <div class="row">
+            <label>Font size (px)</label>
+            <input id="fontSize" class="mini" type="number" min="6" max="30" value="10" />
+            <input id="fontSizeRange" type="range" min="6" max="30" value="10" />
+          </div>
+
+          <div class="row">
+            <label>Line height</label>
+            <input id="lineHeight" class="mini" type="number" min="0.9" max="1.8" step="0.05" value="1.15" />
+            <input id="lineHeightRange" type="range" min="0.9" max="1.8" step="0.05" value="1.15" />
+          </div>
+
+          <div class="row">
+            <label>Gamma</label>
+            <input id="gamma" class="mini" type="number" min="0.4" max="2.6" step="0.05" value="1.05" />
+            <input id="gammaRange" type="range" min="0.4" max="2.6" step="0.05" value="1.05" />
+          </div>
+
+          <div class="row">
+            <label>Contrast</label>
+            <input id="contrast" class="mini" type="number" min="0.5" max="2.5" step="0.05" value="1.15" />
+            <input id="contrastRange" type="range" min="0.5" max="2.5" step="0.05" value="1.15" />
+          </div>
+
+          <div class="row">
+            <label>Threshold (optional)</label>
+            <input id="threshold" class="mini" type="number" min="0" max="1" step="0.01" value="0" />
+            <input id="thresholdRange" type="range" min="0" max="1" step="0.01" value="0" />
+          </div>
+
+          <div class="check">
+            <input id="invert" type="checkbox" />
+            <label for="invert">Invert (swap dark/light)</label>
+          </div>
+
+          <div class="check">
+            <input id="dither" type="checkbox" checked />
+            <label for="dither">Ordered dithering (Bayer 4×4)</label>
+          </div>
+
+          <!-- Mode-specific blocks -->
+          <div id="modeBlockAscii" style="margin-top:10px;">
+            <div class="row">
+              <label>Charset (dark → light)</label>
+              <input id="charset" type="text" value="@%#*+=-:. " />
+            </div>
+          </div>
+
+          <div id="modeBlockGlyph" style="display:none; margin-top:10px;">
+            <div class="row">
+              <label>Glyph</label>
+              <input id="glyphChar" class="mini" type="text" value="A" maxlength="2" />
+              <label style="flex:0.8">Max scale</label>
+              <input id="glyphScale" class="mini" type="number" min="0.8" max="3.0" step="0.05" value="2.0" />
+            </div>
+            <div class="check">
+              <input id="glyphOpacity" type="checkbox" checked />
+              <label for="glyphOpacity">Opacity follows luminance</label>
+            </div>
+          </div>
+
+          <div id="modeBlockWords" style="display:none; margin-top:10px;">
+            <div class="row">
+              <label>Word list</label>
+              <input id="wordList" type="text" value="TYPE / RASTER / FORM" />
+            </div>
+            <div class="row">
+              <label>Separator</label>
+              <select id="wordSep">
+                <option value="auto" selected>Auto (/,|,;)</option>
+                <option value="/">/</option>
+                <option value="|">|</option>
+                <option value=",">,</option>
+                <option value=";">;</option>
+                <option value="space">Space</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="modeBlockEdges" style="display:none; margin-top:10px;">
+            <div class="row">
+              <label>Edge sensitivity</label>
+              <input id="edgeSens" class="mini" type="number" min="0.2" max="3.0" step="0.05" value="1.2" />
+              <input id="edgeSensRange" type="range" min="0.2" max="3.0" step="0.05" value="1.2" />
+            </div>
+            <div class="row">
+              <label>Edge charset</label>
+              <input id="edgeCharset" type="text" value="@#*:. " />
+            </div>
+          </div>
+
+          <div id="modeBlockAB" style="display:none; margin-top:10px;">
+            <div class="muted">
+              A/B mode keeps two sets of settings. Use <b>SPACE</b> to switch worlds.
+              Changes you make apply to the active world.
+            </div>
+            <div class="btns">
+              <button class="btn" id="copyAToB">Copy A → B</button>
+              <button class="btn" id="copyBToA">Copy B → A</button>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:10px;">
+            <label>Color mode</label>
+            <select id="colorMode">
+              <option value="mono">Mono (single color)</option>
+              <option value="source" selected>Use source colors</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <label>Text color (mono)</label>
+            <input id="monoColor" type="color" value="#e6eefc" />
+          </div>
+
+          <div class="row">
+            <label>Background</label>
+            <input id="bgColor" type="color" value="#070b14" />
+          </div>
+
+          <div class="btns">
+            <button class="btn primary" id="renderBtn">Render</button>
+            <button class="btn" id="resetBtn">Reset</button>
+          </div>
+
+          <div class="muted">
+            Tip: If you want the “design” look: keep charset short, increase output width, and use mono + dark background.
+          </div>
+        </div>
+      </section>
+
+      <!-- Preview -->
+      <section class="panel">
+        <div class="hd"><span>Preview</span><span class="tag" id="activeModeTag">ASCII</span></div>
+        <div class="bd">
+          <div class="canvasWrap">
+            <canvas id="out" width="1200" height="800"></canvas>
+          </div>
+          <div class="muted" id="previewNote">
+            Preview is pixel-perfect export. Canvas scales visually to fit.
+          </div>
+        </div>
+      </section>
+
+      <!-- Output / Export -->
+      <section class="panel">
+        <div class="hd"><span>Text & Export</span><span class="tag" id="exportTag">PNG / SVG</span></div>
+        <div class="bd" style="display:flex; flex-direction:column; gap:10px; height:100%;">
+          <textarea id="textOut" spellcheck="false" placeholder="Generated typographic raster text appears here (useful for copy/paste)…"></textarea>
+          <div class="btns">
+            <button class="btn" id="copyTextBtn">Copy text</button>
+            <button class="btn" id="downloadPngBtn">Download PNG</button>
+            <button class="btn" id="downloadSvgBtn">Download SVG</button>
+          </div>
+          <div class="muted" id="exportHelp">
+            SVG export keeps typography as vector <code>&lt;text&gt;</code> elements (best for print).
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  // Elements
+  const nav = $("nav");
+  const modeTitle = $("modeTitle");
+  const modeDesc = $("modeDesc");
+  const activeModeTag = $("activeModeTag");
+  const fileName = $("fileName");
+  const worldLabel = $("worldLabel");
+  const meta = $("meta");
+
+  const fileInput = $("file");
+  const drop = $("drop");
+
+  const out = $("out");
+  const ctx = out.getContext("2d", { willReadFrequently: true });
+  const textOut = $("textOut");
+
+  // Controls (shared)
+  const preset = $("preset");
+  const cols = $("cols"), colsRange = $("colsRange");
+  const fontSize = $("fontSize"), fontSizeRange = $("fontSizeRange");
+  const lineHeight = $("lineHeight"), lineHeightRange = $("lineHeightRange");
+  const gamma = $("gamma"), gammaRange = $("gammaRange");
+  const contrast = $("contrast"), contrastRange = $("contrastRange");
+  const threshold = $("threshold"), thresholdRange = $("thresholdRange");
+  const invert = $("invert");
+  const dither = $("dither");
+  const colorMode = $("colorMode");
+  const monoColor = $("monoColor");
+  const bgColor = $("bgColor");
+
+  // Mode blocks
+  const modeBlockAscii = $("modeBlockAscii");
+  const modeBlockGlyph = $("modeBlockGlyph");
+  const modeBlockWords = $("modeBlockWords");
+  const modeBlockEdges = $("modeBlockEdges");
+  const modeBlockAB = $("modeBlockAB");
+
+  // Mode controls
+  const charset = $("charset");
+
+  const glyphChar = $("glyphChar");
+  const glyphScale = $("glyphScale");
+  const glyphOpacity = $("glyphOpacity");
+
+  const wordList = $("wordList");
+  const wordSep = $("wordSep");
+
+  const edgeSens = $("edgeSens");
+  const edgeSensRange = $("edgeSensRange");
+  const edgeCharset = $("edgeCharset");
+
+  const copyAToB = $("copyAToB");
+  const copyBToA = $("copyBToA");
+
+  // Buttons
+  const renderBtn = $("renderBtn");
+  const resetBtn = $("resetBtn");
+  const copyTextBtn = $("copyTextBtn");
+  const downloadPngBtn = $("downloadPngBtn");
+  const downloadSvgBtn = $("downloadSvgBtn");
+
+  // Range/number sync
+  function link(numberEl, rangeEl){
+    rangeEl.addEventListener("input", () => { numberEl.value = rangeEl.value; requestRender(); });
+    numberEl.addEventListener("input", () => { rangeEl.value = numberEl.value; requestRender(); });
+  }
+  link(cols, colsRange);
+  link(fontSize, fontSizeRange);
+  link(lineHeight, lineHeightRange);
+  link(gamma, gammaRange);
+  link(contrast, contrastRange);
+  link(threshold, thresholdRange);
+  link(edgeSens, edgeSensRange);
+
+  // Image state
+  let img = new Image();
+  let imgLoaded = false;
+
+  // App modes
+  const MODES = {
+    ascii: { title:"ASCII", desc:"Classic charset mapping with optional dithering." },
+    glyph: { title:"GLYPH", desc:"Single glyph with density via scale/opacity (editorial look)." },
+    words: { title:"WORDS", desc:"Render with words (list) instead of characters." },
+    edges: { title:"EDGES", desc:"Edge-only typography using Sobel gradients." },
+    ab:    { title:"A / B",  desc:"Two worlds. SPACE toggles between World A and World B." },
+    export:{ title:"EXPORT", desc:"Export helpers. Use PNG for pixels, SVG for vector." }
+  };
+
+  let activeMode = "ascii";
+
+  // A/B world: we keep two configurations (A and B). In non-A/B modes, we still use world A.
+  let activeWorld = 0; // 0=A, 1=B
+  const worldConfigs = [null, null];
+
+  function defaultConfig(){
+    return {
+      cols:160, fontSize:10, lineHeight:1.15,
+      gamma:1.05, contrast:1.15, threshold:0,
+      invert:false, dither:true,
+      colorMode:"source", monoColor:"#e6eefc", bgColor:"#070b14",
+
+      // ascii
+      charset:"@%#*+=-:. ",
+
+      // glyph
+      glyphChar:"A",
+      glyphScale:2.0,
+      glyphOpacity:true,
+
+      // words
+      wordList:"TYPE / RASTER / FORM",
+      wordSep:"auto",
+
+      // edges
+      edgeSens:1.2,
+      edgeCharset:"@#*:. "
+    };
+  }
+
+  worldConfigs[0] = defaultConfig();
+  worldConfigs[1] = defaultConfig();
+  // Make B slightly different by default
+  worldConfigs[1].invert = true;
+  worldConfigs[1].dither = false;
+  worldConfigs[1].contrast = 1.35;
+
+  function cfg(){ return (activeMode === "ab") ? worldConfigs[activeWorld] : worldConfigs[0]; }
+
+  // Presets
+  const PRESETS = {
+    clean: (c) => ({...c, dither:true, threshold:0, gamma:1.05, contrast:1.15, fontSize:10, lineHeight:1.15, cols:170, charset:"@%#*+=-:. "}),
+    poster:(c) => ({...c, dither:true, threshold:0, gamma:0.95, contrast:1.55, fontSize:11, lineHeight:1.10, cols:160, charset:"@%#*+=-:. "}),
+    code:  (c) => ({...c, dither:false, threshold:0, gamma:1.10, contrast:1.20, fontSize:10, lineHeight:1.25, cols:190, charset:"#*+=-:. "}),
+    brutal:(c) => ({...c, dither:false, threshold:0.45, gamma:1.00, contrast:1.70, fontSize:12, lineHeight:1.05, cols:150, charset:"@#* "}),
+    soft:  (c) => ({...c, dither:true, threshold:0, gamma:1.25, contrast:1.05, fontSize:10, lineHeight:1.20, cols:180, charset:"@%#*+=-:. "}),
+  };
+
+  function applyPresetToActiveWorld(){
+    const c = cfg();
+    const p = PRESETS[preset.value];
+    if (!p) return;
+    const next = p(c);
+
+    // write back into config object
+    Object.assign(c, next);
+    syncUIFromConfig();
+    render();
+  }
+
+  // Drop/picker
+  drop.addEventListener("click", () => fileInput.click());
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.style.borderColor = "rgba(56,189,248,.75)"; });
+  drop.addEventListener("dragleave", () => { drop.style.borderColor = "rgba(56,189,248,.35)"; });
+  drop.addEventListener("drop", (e) => {
+    e.preventDefault();
+    drop.style.borderColor = "rgba(56,189,248,.35)";
+    const f = e.dataTransfer.files?.[0];
+    if (f) loadFile(f);
+  });
+  fileInput.addEventListener("change", () => {
+    const f = fileInput.files?.[0];
+    if (f) loadFile(f);
+  });
+
+  function loadFile(f){
+    if (!f.type.startsWith("image/")) return;
+    const url = URL.createObjectURL(f);
+    img = new Image();
+    img.onload = () => {
+      imgLoaded = true;
+      fileName.textContent = f.name;
+      render();
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  }
+
+  // Debounced render
+  let renderQueued = false;
+  function requestRender(){
+    if (!imgLoaded) return;
+    if (renderQueued) return;
+    renderQueued = true;
+    requestAnimationFrame(() => {
+      renderQueued = false;
+      syncConfigFromUI();
+      render();
+    });
+  }
+
+  // Shared control change listeners
+  [
+    cols, colsRange, fontSize, fontSizeRange, lineHeight, lineHeightRange,
+    gamma, gammaRange, contrast, contrastRange, threshold, thresholdRange,
+    invert, dither, colorMode, monoColor, bgColor,
+    charset, glyphChar, glyphScale, glyphOpacity, wordList, wordSep,
+    edgeSens, edgeSensRange, edgeCharset
+  ].forEach(el => el && el.addEventListener("input", requestRender));
+
+  preset.addEventListener("change", applyPresetToActiveWorld);
+
+  renderBtn.addEventListener("click", () => { syncConfigFromUI(); render(); });
+  resetBtn.addEventListener("click", () => {
+    if (activeMode === "ab") {
+      worldConfigs[0] = defaultConfig();
+      worldConfigs[1] = defaultConfig();
+      worldConfigs[1].invert = true; worldConfigs[1].dither = false; worldConfigs[1].contrast = 1.35;
+    } else {
+      worldConfigs[0] = defaultConfig();
+    }
+    syncUIFromConfig();
+    render();
+  });
+
+  copyTextBtn.addEventListener("click", async () => {
+    const txt = textOut.value || "";
+    if (!txt) return;
+    try { await navigator.clipboard.writeText(txt); }
+    catch {
+      textOut.focus(); textOut.select(); document.execCommand("copy");
+    }
+  });
+
+  downloadPngBtn.addEventListener("click", () => {
+    if (!imgLoaded) return;
+    const a = document.createElement("a");
+    a.download = "type_raster.png";
+    a.href = out.toDataURL("image/png");
+    a.click();
+  });
+
+  downloadSvgBtn.addEventListener("click", () => {
+    if (!imgLoaded) return;
+    const svg = buildSVG(lastRender);
+    if (!svg) return;
+    const blob = new Blob([svg], { type:"image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.download = "type_raster.svg";
+    a.href = url;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 500);
+  });
+
+  // A/B copy helpers
+  copyAToB.addEventListener("click", () => {
+    worldConfigs[1] = JSON.parse(JSON.stringify(worldConfigs[0]));
+    syncUIFromConfig();
+    render();
+  });
+  copyBToA.addEventListener("click", () => {
+    worldConfigs[0] = JSON.parse(JSON.stringify(worldConfigs[1]));
+    syncUIFromConfig();
+    render();
+  });
+
+  // Sidebar nav
+  nav.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-mode]");
+    if (!btn) return;
+    setMode(btn.getAttribute("data-mode"));
+  });
+
+  function setMode(m){
+    activeMode = m;
+    // highlight
+    [...nav.querySelectorAll("button[data-mode]")].forEach(b => b.classList.toggle("active", b.dataset.mode === m));
+
+    // mode text
+    modeTitle.textContent = MODES[m].title;
+    modeDesc.textContent  = MODES[m].desc;
+    activeModeTag.textContent = MODES[m].title;
+
+    // show blocks
+    modeBlockAscii.style.display = (m === "ascii") ? "" : "none";
+    modeBlockGlyph.style.display = (m === "glyph") ? "" : "none";
+    modeBlockWords.style.display = (m === "words") ? "" : "none";
+    modeBlockEdges.style.display = (m === "edges") ? "" : "none";
+    modeBlockAB.style.display    = (m === "ab")    ? "" : "none";
+
+    // world label
+    worldLabel.textContent = (m === "ab")
+      ? (activeWorld === 0 ? "World A" : "World B")
+      : "World A";
+
+    syncUIFromConfig();
+    if (imgLoaded) render();
+  }
+
+  // SPACE toggles world only in A/B mode
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space" && activeMode === "ab") {
+      e.preventDefault();
+      syncConfigFromUI(); // commit changes to current world
+      activeWorld = 1 - activeWorld;
+      worldLabel.textContent = (activeWorld === 0 ? "World A" : "World B");
+      syncUIFromConfig();
+      if (imgLoaded) render();
+    }
+  });
+
+  // ---------- Engine ----------
+  const bayer4 = [
+    [ 0,  8,  2, 10],
+    [12,  4, 14,  6],
+    [ 3, 11,  1,  9],
+    [15,  7, 13,  5]
+  ];
+
+  function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+  function luminance(r,g,b){ return (0.2126*r + 0.7152*g + 0.0722*b) / 255; }
+  function applyGamma(x, g){ return Math.pow(clamp01(x), 1 / g); }
+  function applyContrast(x, c){ return clamp01((x - 0.5) * c + 0.5); }
+
+  function parseWords(str, sepMode){
+    const raw = (str || "").trim();
+    if (!raw) return ["TYPE"];
+    if (sepMode === "space") return raw.split(/\s+/).filter(Boolean);
+    if (sepMode === "auto") {
+      // split on common separators OR multiple spaces
+      return raw.split(/\/|\||,|;|\s{2,}/).map(s=>s.trim()).filter(Boolean);
+    }
+    // explicit separator
+    const esc = sepMode.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return raw.split(new RegExp(esc, "g")).map(s=>s.trim()).filter(Boolean);
+  }
+
+  // Sobel edge magnitude on luminance grid
+  function sobelEdges(lumGrid, w, h){
+    const out = new Float32Array(w*h);
+    const Kx = [-1,0,1,-2,0,2,-1,0,1];
+    const Ky = [-1,-2,-1,0,0,0,1,2,1];
+
+    for (let y=1; y<h-1; y++){
+      for (let x=1; x<w-1; x++){
+        let gx=0, gy=0;
+        let k=0;
+        for (let j=-1; j<=1; j++){
+          for (let i=-1; i<=1; i++){
+            const v = lumGrid[(y+j)*w + (x+i)];
+            gx += v * Kx[k];
+            gy += v * Ky[k];
+            k++;
+          }
+        }
+        out[y*w + x] = Math.min(1, Math.sqrt(gx*gx + gy*gy)); // 0..1-ish
+      }
+    }
+    return out;
+  }
+
+  // Render output record used by SVG exporter
+  let lastRender = null;
+
+  function render(){
+    if (!imgLoaded) return;
+
+    const c = cfg();
+
+    const colsV = Math.max(40, Math.min(360, parseInt(c.cols, 10) || 160));
+    const fontSizeV = Math.max(6, Math.min(30, parseInt(c.fontSize, 10) || 10));
+    const lineHeightV = Math.max(0.9, Math.min(1.8, parseFloat(c.lineHeight) || 1.15));
+
+    // Determine rows from image aspect ratio + monospace cell ratio
+    const charAspect = 0.6; // width/height approx
+    const rowsV = Math.max(10, Math.round((colsV * img.height / img.width) * (charAspect / lineHeightV)));
+
+    // Sample source into cols x rows
+    const samp = document.createElement("canvas");
+    samp.width = colsV;
+    samp.height = rowsV;
+    const sctx = samp.getContext("2d", { willReadFrequently: true });
+    sctx.drawImage(img, 0, 0, colsV, rowsV);
+    const rgba = sctx.getImageData(0, 0, colsV, rowsV).data;
+
+    // Build luminance grid and store per-cell colors
+    const lum = new Float32Array(colsV * rowsV);
+    const colR = new Uint8Array(colsV * rowsV);
+    const colG = new Uint8Array(colsV * rowsV);
+    const colB = new Uint8Array(colsV * rowsV);
+
+    for (let y=0; y<rowsV; y++){
+      for (let x=0; x<colsV; x++){
+        const i = (y*colsV + x) * 4;
+        const r = rgba[i], g = rgba[i+1], b = rgba[i+2], a = rgba[i+3];
+        colR[y*colsV+x]=r; colG[y*colsV+x]=g; colB[y*colsV+x]=b;
+
+        let L = (a===0) ? 0 : luminance(r,g,b);
+        L = applyGamma(L, c.gamma);
+        L = applyContrast(L, c.contrast);
+
+        if (c.threshold > 0){
+          L = (L >= c.threshold) ? 1 : 0;
+        } else if (c.dither){
+          const t = (bayer4[y%4][x%4]/16 - 0.5) * 0.12; // subtle
+          L = clamp01(L + t);
+        }
+
+        if (c.invert) L = 1 - L;
+        lum[y*colsV+x] = L;
+      }
+    }
+
+    // Typography metrics
+    ctx.font = `${fontSizeV}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+    const mw = Math.ceil(ctx.measureText("M").width);
+    const ch = Math.ceil(fontSizeV * lineHeightV);
+
+    out.width  = colsV * mw + 20;
+    out.height = rowsV * ch + 20;
+
+    // BG
+    ctx.fillStyle = c.bgColor;
+    ctx.fillRect(0, 0, out.width, out.height);
+
+    ctx.textBaseline = "top";
+    ctx.font = `${fontSizeV}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+
+    // Mode render
+    const cells = []; // for SVG: per drawn element
+    let textLines = [];
+
+    const mode = activeMode === "export" ? "ascii" : activeMode; // export page still shows last mapping style; default to ascii mapping
+    const effectiveMode = (activeMode === "export") ? "ascii" : activeMode;
+
+    if (effectiveMode === "edges") {
+      const edges = sobelEdges(lum, colsV, rowsV);
+      const sens = Math.max(0.2, Math.min(3.0, parseFloat(c.edgeSens) || 1.2));
+      const edgeChars = (c.edgeCharset && c.edgeCharset.length) ? c.edgeCharset : "@#*:. ";
+
+      for (let y=0; y<rowsV; y++){
+        let line = "";
+        for (let x=0; x<colsV; x++){
+          const e = clamp01(edges[y*colsV+x] * sens);
+          const idx = Math.round(e * (edgeChars.length - 1));
+          const chx = edgeChars[idx];
+
+          // leave whitespace when edge is tiny
+          const drawChar = (e < 0.12) ? " " : chx;
+          line += drawChar;
+
+          const px = 10 + x*mw;
+          const py = 10 + y*ch;
+
+          if (drawChar !== " ") {
+            const r = colR[y*colsV+x], g = colG[y*colsV+x], b = colB[y*colsV+x];
+            ctx.fillStyle = (c.colorMode === "source") ? `rgb(${r},${g},${b})` : c.monoColor;
+            ctx.fillText(drawChar, px, py);
+
+            cells.push({x:px,y:py,text:drawChar, fill: ctx.fillStyle, scale:1, opacity:1});
+          }
+        }
+        textLines.push(line);
+      }
+    }
+    else if (effectiveMode === "glyph") {
+      const glyph = (c.glyphChar && c.glyphChar.trim()) ? c.glyphChar.trim().slice(0,2) : "A";
+      const maxScale = Math.max(0.8, Math.min(3.0, parseFloat(c.glyphScale) || 2.0));
+      const useOpacity = !!c.glyphOpacity;
+
+      for (let y=0; y<rowsV; y++){
+        let line = "";
+        for (let x=0; x<colsV; x++){
+          const L = lum[y*colsV+x]; // 0..1
+          const scale = 0.75 + (1 - L) * (maxScale - 0.75); // darker => bigger
+          const alpha = useOpacity ? (0.20 + (1 - L) * 0.80) : 1;
+
+          // For the text output pane, keep a simple character map.
+          line += glyph[0] || "A";
+
+          const px = 10 + x*mw;
+          const py = 10 + y*ch;
+
+          const r = colR[y*colsV+x], g = colG[y*colsV+x], b = colB[y*colsV+x];
+          const fill = (c.colorMode === "source") ? `rgb(${r},${g},${b})` : c.monoColor;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = fill;
+          // scale around cell top-left for a “density” feel (simple + stable)
+          ctx.translate(px, py);
+          ctx.scale(scale, scale);
+          ctx.fillText(glyph, 0, 0);
+          ctx.restore();
+
+          cells.push({x:px,y:py,text:glyph, fill, scale, opacity:alpha});
+        }
+        textLines.push(line);
+      }
+    }
+    else if (effectiveMode === "words") {
+      const words = parseWords(c.wordList, c.wordSep);
+      let wi = 0;
+
+      for (let y=0; y<rowsV; y++){
+        let line = "";
+        for (let x=0; x<colsV; x++){
+          const L = lum[y*colsV+x];
+
+          // Choose word: darker = more frequent “heavier” presence
+          // We keep it deterministic: cycle, but skip some words for lighter areas.
+          const density = 1 - L; // darker => higher density
+          const step = (density > 0.65) ? 1 : (density > 0.35 ? 2 : 3);
+
+          const word = words[wi % words.length];
+          wi += step;
+
+          // For text output, we can't store words per cell cleanly, so approximate with first letter.
+          line += (word && word.length) ? word[0] : "W";
+
+          const px = 10 + x*mw;
+          const py = 10 + y*ch;
+
+          const r = colR[y*colsV+x], g = colG[y*colsV+x], b = colB[y*colsV+x];
+          const fill = (c.colorMode === "source") ? `rgb(${r},${g},${b})` : c.monoColor;
+
+          // Smaller for lighter areas, bigger for darker
+          const scale = 0.85 + density * 0.9;
+          const alpha = 0.18 + density * 0.82;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = fill;
+          ctx.translate(px, py);
+          ctx.scale(scale, scale);
+          ctx.fillText(word, 0, 0);
+          ctx.restore();
+
+          cells.push({x:px,y:py,text:word, fill, scale, opacity:alpha});
+        }
+        textLines.push(line);
+      }
+    }
+    else { // ASCII default
+      const cs = (c.charset && c.charset.length) ? c.charset : "@%#*+=-:. ";
+      for (let y=0; y<rowsV; y++){
+        let line = "";
+        for (let x=0; x<colsV; x++){
+          const L = lum[y*colsV+x]; // 0..1 where 0=dark
+          const idx = Math.round(L * (cs.length - 1));
+          const chx = cs[idx];
+          line += chx;
+
+          const px = 10 + x*mw;
+          const py = 10 + y*ch;
+
+          const r = colR[y*colsV+x], g = colG[y*colsV+x], b = colB[y*colsV+x];
+          ctx.fillStyle = (c.colorMode === "source") ? `rgb(${r},${g},${b})` : c.monoColor;
+          ctx.fillText(chx, px, py);
+
+          cells.push({x:px,y:py,text:chx, fill: ctx.fillStyle, scale:1, opacity:1});
+        }
+        textLines.push(line);
+      }
+    }
+
+    textOut.value = textLines.join("\n");
+    meta.textContent = `${colsV}×${rowsV} chars • canvas ${out.width}×${out.height}px`;
+
+    // Store for SVG export
+    lastRender = {
+      mode: effectiveMode,
+      cols: colsV,
+      rows: rowsV,
+      cellW: mw,
+      cellH: ch,
+      fontSize: fontSizeV,
+      lineHeight: lineHeightV,
+      bgColor: c.bgColor,
+      family: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      cells
+    };
+  }
+
+  function escXml(s){
+    return String(s)
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&apos;");
+  }
+
+  function buildSVG(r){
+    if (!r || !r.cells) return null;
+    const width = 20 + r.cols * r.cellW;
+    const height = 20 + r.rows * r.cellH;
+
+    // Note: SVG text scaling per cell is approximated using transform; opacity preserved.
+    let body = [];
+    body.push(`<rect x="0" y="0" width="${width}" height="${height}" fill="${escXml(r.bgColor)}" />`);
+
+    // Keep text crisp by disabling fractional transforms where possible
+    body.push(`<g font-family="${escXml(r.family)}" font-size="${r.fontSize}" text-rendering="geometricPrecision">`);
+
+    for (const c of r.cells){
+      // skip pure whitespace (we already did)
+      const fill = escXml(c.fill || "#ffffff");
+      const op = (c.opacity == null) ? 1 : Math.max(0, Math.min(1, c.opacity));
+      const sx = (c.scale == null) ? 1 : c.scale;
+      const sy = sx;
+
+      if (sx !== 1) {
+        body.push(
+          `<text x="${c.x}" y="${c.y}" fill="${fill}" opacity="${op}" transform="translate(${c.x} ${c.y}) scale(${sx} ${sy}) translate(${-c.x} ${-c.y})">${escXml(c.text)}</text>`
+        );
+      } else {
+        body.push(`<text x="${c.x}" y="${c.y}" fill="${fill}" opacity="${op}">${escXml(c.text)}</text>`);
+      }
+    }
+    body.push(`</g>`);
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+${body.join("\n")}
+</svg>`;
+  }
+
+  // -------- UI <-> Config --------
+  function syncUIFromConfig(){
+    const c = cfg();
+
+    cols.value = colsRange.value = c.cols;
+    fontSize.value = fontSizeRange.value = c.fontSize;
+    lineHeight.value = lineHeightRange.value = c.lineHeight;
+    gamma.value = gammaRange.value = c.gamma;
+    contrast.value = contrastRange.value = c.contrast;
+    threshold.value = thresholdRange.value = c.threshold;
+
+    invert.checked = !!c.invert;
+    dither.checked = !!c.dither;
+    colorMode.value = c.colorMode;
+    monoColor.value = c.monoColor;
+    bgColor.value = c.bgColor;
+
+    charset.value = c.charset;
+
+    glyphChar.value = c.glyphChar;
+    glyphScale.value = c.glyphScale;
+    glyphOpacity.checked = !!c.glyphOpacity;
+
+    wordList.value = c.wordList;
+    wordSep.value = c.wordSep;
+
+    edgeSens.value = edgeSensRange.value = c.edgeSens;
+    edgeCharset.value = c.edgeCharset;
+
+    worldLabel.textContent = (activeMode === "ab")
+      ? (activeWorld === 0 ? "World A" : "World B")
+      : "World A";
+  }
+
+  function syncConfigFromUI(){
+    const c = cfg();
+    c.cols = parseInt(cols.value,10);
+    c.fontSize = parseInt(fontSize.value,10);
+    c.lineHeight = parseFloat(lineHeight.value);
+    c.gamma = parseFloat(gamma.value);
+    c.contrast = parseFloat(contrast.value);
+    c.threshold = parseFloat(threshold.value);
+
+    c.invert = invert.checked;
+    c.dither = dither.checked;
+    c.colorMode = colorMode.value;
+    c.monoColor = monoColor.value;
+    c.bgColor = bgColor.value;
+
+    c.charset = charset.value;
+
+    c.glyphChar = glyphChar.value;
+    c.glyphScale = parseFloat(glyphScale.value);
+    c.glyphOpacity = glyphOpacity.checked;
+
+    c.wordList = wordList.value;
+    c.wordSep = wordSep.value;
+
+    c.edgeSens = parseFloat(edgeSens.value);
+    c.edgeCharset = edgeCharset.value;
+  }
+
+  // Initialize
+  syncUIFromConfig();
+  setMode("ascii");
+
+})();
+</script>
+</body>
+</html>
